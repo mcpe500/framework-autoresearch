@@ -1,0 +1,34 @@
+{
+  "name": "autoresearch",
+  "version": "1.0.0",
+  "description": "Auto-research CLI tool using multiple AI providers (Qwen, Codex, GLM)",
+  "main": "dist/index.js",
+  "bin": {
+    "autoresearch": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test test/**/*.test.ts",
+    "start": "tsx src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcpe500/framework-autoresearch.git"
+  },
+  "keywords": ["ai", "cli", "autoresearch", "qwen", "codex", "glm"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@qwen-code/sdk": "^0.1.5",
+    "commander": "^12.0.0",
+    "dotenv": "^16.4.5",
+    "openai": "^4.0.0",
+    "zhipuai": "^2.0.0"
+  }
+}
