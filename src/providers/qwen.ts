@@ -21,8 +21,9 @@ export class QwenProvider extends AIProvider {
             prompt: prompt,
             options: {
                 model: this.model,
+                authType: 'openai',
                 env: {
-                    ...(this.apiKey ? { QWEN_API_KEY: this.apiKey } : {})
+                    ...(this.apiKey ? { OPENAI_API_KEY: this.apiKey } : {}) // Note: qwen sdk with openai auth type needs OPENAI_API_KEY
                 }
             }
         });
@@ -30,7 +31,8 @@ export class QwenProvider extends AIProvider {
         let output = '';
         for await (const message of result) {
              if (message.type === 'assistant' && message.message?.content) {
-                 output += message.message.content;
+                 const c = message.message.content;
+                 output += (typeof c === 'string' ? c : JSON.stringify(c));
              } else if (message.type === 'result' && message.result) {
                  output += `\nResult: ${message.result}`;
              }

@@ -6,3 +6,5 @@ pnpm-lock.yaml
 bun.lockb
 node_modules/
 dist/
+results.tsv
+run.log
