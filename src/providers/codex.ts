@@ -1,4 +1,4 @@
-import { AIProvider, ProviderOptions } from './base';
+import { AIProvider, type ProviderOptions } from './base.js';
 import OpenAI from 'openai'; // Note: '@openai/codex-sdk' points to regular 'openai' typically or uses a similar interface
 
 export class CodexProvider extends AIProvider {

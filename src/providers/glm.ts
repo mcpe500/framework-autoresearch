@@ -1,4 +1,4 @@
-import { AIProvider, ProviderOptions } from './base';
+import { AIProvider, type ProviderOptions } from './base.js';
 import { ZhipuAI } from 'zhipuai';
 
 export class GLMProvider extends AIProvider {

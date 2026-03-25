@@ -1,4 +1,4 @@
-import { AIProvider, ProviderOptions } from './base';
+import { AIProvider, type ProviderOptions } from './base.js';
 import { query } from '@qwen-code/sdk';
 
 export class QwenProvider extends AIProvider {

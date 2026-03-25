@@ -1,12 +1,14 @@
-export { AIProvider, ProviderOptions } from './base';
-export { QwenProvider } from './qwen';
-export { CodexProvider } from './codex';
-export { GLMProvider } from './glm';
+export { AIProvider, type ProviderOptions } from './base.js';
+export { QwenProvider } from './qwen.js';
+export { CodexProvider } from './codex.js';
+export { GLMProvider } from './glm.js';
+export { OpenCodeProvider } from './opencode.js';
 
-import { QwenProvider } from './qwen';
-import { CodexProvider } from './codex';
-import { GLMProvider } from './glm';
-import { AIProvider, ProviderOptions } from './base';
+import { QwenProvider } from './qwen.js';
+import { CodexProvider } from './codex.js';
+import { GLMProvider } from './glm.js';
+import { OpenCodeProvider } from './opencode.js';
+import { AIProvider, type ProviderOptions } from './base.js';
 
 export function createProvider(name: string, options?: ProviderOptions): AIProvider {
     switch (name.toLowerCase()) {
@@ -16,6 +18,8 @@ export function createProvider(name: string, options?: ProviderOptions): AIProvi
             return new CodexProvider(options);
         case 'glm':
             return new GLMProvider(options);
+        case 'opencode':
+            return new OpenCodeProvider(options);
         default:
             throw new Error(`Provider ${name} is not supported.`);
     }

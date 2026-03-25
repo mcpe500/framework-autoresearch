@@ -2,7 +2,7 @@
 
 import { Command } from 'commander';
 import * as dotenv from 'dotenv';
-import { createProvider } from './providers';
+import { createProvider } from './providers/index.js';
 
 // Load environment variables from .env file if it exists
 dotenv.config();
@@ -17,7 +17,7 @@ program
 program
   .command('ask')
   .description('Ask a question or generate code')
-  .requiredOption('-p, --provider <type>', 'Provider to use: qwen, codex, or glm')
+  .requiredOption('-p, --provider <type>', 'Provider to use: qwen, codex, glm, or opencode')
   .option('-m, --model <type>', 'Specific model to use')
   .option('-k, --api-key <key>', 'API key for the provider (overrides .env)')
   .argument('<prompt>', 'The prompt for the AI to process')
