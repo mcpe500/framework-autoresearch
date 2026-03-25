@@ -14,6 +14,8 @@ program
   .description('Auto-research CLI tool using multiple AI providers (Qwen, Codex, GLM)')
   .version('1.0.0');
 
+import { startAutonomousLoop } from './agent/index.js';
+
 program
   .command('ask')
   .description('Ask a question or generate code')
@@ -43,6 +45,29 @@ program
 
     } catch (error: any) {
       console.error(`\n[ERROR]: ${error.message}\n`);
+      process.exit(1);
+    }
+  });
+
+program
+  .command('run')
+  .description('Start the autonomous research loop for a given task')
+  .requiredOption('-p, --provider <type>', 'Provider to use: qwen, codex, glm, or opencode')
+  .option('-m, --model <type>', 'Specific model to use')
+  .option('-k, --api-key <key>', 'API key for the provider (overrides .env)')
+  .argument('<task>', 'The task for the autonomous agent to solve')
+  .action(async (task, options) => {
+    try {
+      const providerOptions: any = {};
+      if (options.model) providerOptions.model = options.model;
+      if (options.apiKey) providerOptions.apiKey = options.apiKey;
+
+      const aiProvider = createProvider(options.provider, providerOptions);
+
+      await startAutonomousLoop(task, aiProvider);
+
+    } catch (error: any) {
+      console.error(`\n[FATAL ERROR]: ${error.message}\n`);
       process.exit(1);
     }
   });
