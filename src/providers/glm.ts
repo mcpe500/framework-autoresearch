@@ -15,7 +15,7 @@ export class GLMProvider extends AIProvider {
     }
 
     getDefaultModel(): string {
-        return 'glm-4'; // glm-4, glm-3-turbo
+        return 'glm-5'; // other valid models: glm-4.5, glm-4.6, glm-4.7, glm-5, glm-4
     }
 
     getProviderName(): string {

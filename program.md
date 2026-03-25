@@ -24,6 +24,7 @@ Each experiment involves running the `autoresearch` CLI with different prompts, 
 
 **What you CAN do:**
 - Modify the inputs to the CLI (`npm start ask -- --provider <provider> --model <model> "<prompt>"`).
+- **Test different models**: specifically explore variations like `glm-4.5`, `glm-4.6`, `glm-4.7`, and `glm-5` for the `glm` provider.
 - Modify the `src/` files to improve the abstraction layer, add new features, fix bugs, or optimize the prompts passed to the underlying AI models.
 - Create new test cases in `test/` to validate provider behaviors.
 

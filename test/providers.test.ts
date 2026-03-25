@@ -18,7 +18,7 @@ describe('Providers', () => {
     it('should create GLM provider', () => {
         const provider = createProvider('glm', { apiKey: 'test' });
         assert.ok(provider instanceof GLMProvider);
-        assert.strictEqual(provider.getDefaultModel(), 'glm-4');
+        assert.strictEqual(provider.getDefaultModel(), 'glm-5');
     });
 
     it('should create OpenCode provider', () => {
